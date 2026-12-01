@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://bqo7wb2hr2evb"]
+
+[ext_resource type="FontFile" uid="uid://bdlx5ov7qr3y8" path="res://assets/Izax SHA_0.otf" id="1_7dmkl"]
+[ext_resource type="Texture2D" uid="uid://c1sjchp7h4aag" path="res://assets/hourglass.png" id="2_pmf20"]
+[ext_resource type="Texture2D" uid="uid://dfdviwqpv44a4" path="res://assets/Blue Diamond/01.png" id="3_6u76y"]
+
+[node name="HUD" type="CanvasLayer"]
+
+[node name="Label_Time" type="Label" parent="."]
+offset_left = 1070.0
+offset_top = -20.0
+offset_right = 1173.0
+offset_bottom = 65.0
+theme_override_fonts/font = ExtResource("1_7dmkl")
+theme_override_font_sizes/font_size = 80
+text = "X 0"
+
+[node name="Hourglass" type="Sprite2D" parent="Label_Time"]
+texture_filter = 1
+position = Vector2(-43, 48.5)
+scale = Vector2(0.125, 0.115234)
+texture = ExtResource("2_pmf20")
+
+[node name="Label_Score" type="Label" parent="."]
+offset_left = 616.0
+offset_top = -20.0
+offset_right = 712.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("1_7dmkl")
+theme_override_font_sizes/font_size = 75
+text = "X 0"
+
+[node name="01" type="Sprite2D" parent="Label_Score"]
+texture_filter = 1
+position = Vector2(-36, 44)
+scale = Vector2(3.58333, 3.41667)
+texture = ExtResource("3_6u76y")
+
+[node name="Label_Level" type="Label" parent="."]
+offset_left = 3.0
+offset_right = 216.0
+offset_bottom = 54.0
+theme_override_fonts/font = ExtResource("1_7dmkl")
+theme_override_font_sizes/font_size = 50
+text = "level: 1"

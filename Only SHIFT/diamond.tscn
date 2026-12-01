@@ -1,0 +1,60 @@
+[gd_scene load_steps=12 format=3 uid="uid://cyr36ljor801p"]
+
+[ext_resource type="Script" path="res://diamond.gd" id="1_fmae5"]
+[ext_resource type="Texture2D" uid="uid://dfdviwqpv44a4" path="res://assets/Blue Diamond/01.png" id="2_7vvpp"]
+[ext_resource type="Texture2D" uid="uid://j8nau1bkf84g" path="res://assets/Blue Diamond/02.png" id="3_opfa7"]
+[ext_resource type="Texture2D" uid="uid://buf8or77q4qoi" path="res://assets/Blue Diamond/03.png" id="4_i6jwv"]
+[ext_resource type="Texture2D" uid="uid://dguo8y0qljs6q" path="res://assets/Blue Diamond/04.png" id="5_v260n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2w1aa"]
+atlas = ExtResource("2_7vvpp")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nud07"]
+atlas = ExtResource("3_opfa7")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ng7l1"]
+atlas = ExtResource("4_i6jwv")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4bx0"]
+atlas = ExtResource("5_v260n")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j1675"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2w1aa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nud07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ng7l1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g4bx0")
+}],
+"loop": true,
+"name": &"dmnd",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qx1le"]
+radius = 31.0
+
+[node name="diamond" type="Area2D"]
+script = ExtResource("1_fmae5")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_j1675")
+animation = &"dmnd"
+autoplay = "dmnd"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_qx1le")
